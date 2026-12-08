@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import Image from "next/image";
 import { useLanguage } from "@/lib/contexts/language-context";
 import { CurriculumSelector } from "@/components/curriculum-selector";
 import ReCAPTCHA from "react-google-recaptcha";
+import { getSignupSelection } from "@/lib/curriculum-signup";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -31,11 +32,16 @@ export default function SignUpPage() {
     curriculum: null as 'egyptian' | 'saudi' | 'summer_courses' | 'center_mhm_academy' | null,
     curriculumType: null as 'morning' | 'evening' | null,
     level: null as 'kg' | 'primary' | 'preparatory' | 'secondary' | 'summer_levels' | null,
-    language: null as 'arabic' | 'languages' | null,
+    language: null as string | null,
     grade: null as string | null,
     password: "",
     confirmPassword: "",
   });
+
+  useEffect(() => {
+    const selection = getSignupSelection(new URLSearchParams(window.location.search));
+    setFormData(prev => ({ ...prev, ...selection }));
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -75,7 +81,7 @@ export default function SignUpPage() {
     }));
   };
 
-  const handleLanguageChange = (language: 'arabic' | 'languages' | null) => {
+  const handleLanguageChange = (language: string | null) => {
     setFormData((prev) => ({
       ...prev,
       language,
@@ -430,4 +436,4 @@ export default function SignUpPage() {
       </div>
     </div>
   );
-} 
+}

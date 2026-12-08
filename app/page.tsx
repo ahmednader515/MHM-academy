@@ -6,6 +6,7 @@ import { ArrowRight, Star, Users, BookOpen, Award, ChevronDown, Facebook } from 
 import { Icons } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
+import { CurriculumSignupDialog } from "@/components/curriculum-signup-dialog";
 import { Navbar } from "@/components/navbar";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { CurrencySelector } from "@/components/currency-selector";
@@ -379,14 +380,9 @@ export default function HomePage() {
                     <span suppressHydrationWarning>{t('home.scientificLiterary')}</span>
                   </li>
                 </ul>
-                <Button 
-                  className="w-full bg-[#090919] hover:bg-[#090919]/90 text-white font-semibold py-3 mt-auto"
-                  asChild
-                >
-                  <Link href="/sign-up">
+                <CurriculumSignupDialog curriculumId="egyptian">
                     <span suppressHydrationWarning>{t('home.startWithEgyptian')}</span>
-                  </Link>
-                </Button>
+                </CurriculumSignupDialog>
               </div>
             </motion.div>
 
@@ -435,14 +431,9 @@ export default function HomePage() {
                     <span suppressHydrationWarning>{t('home.periodicAssessments')}</span>
                   </li>
                 </ul>
-                <Button 
-                  className="w-full bg-[#090919] hover:bg-[#090919]/90 text-white font-semibold py-3 mt-auto"
-                  asChild
-                >
-                  <Link href="/sign-up">
+                <CurriculumSignupDialog curriculumId="saudi">
                     <span suppressHydrationWarning>{t('home.startWithSaudi')}</span>
-                  </Link>
-                </Button>
+                </CurriculumSignupDialog>
               </div>
             </motion.div>
 
@@ -499,14 +490,9 @@ export default function HomePage() {
                     <span suppressHydrationWarning>{t('home.adultTraining')}</span>
                   </li>
                 </ul>
-                <Button 
-                  className="w-full bg-[#090919] hover:bg-[#090919]/90 text-white font-semibold py-3 mt-auto"
-                  asChild
-                >
-                  <Link href="/sign-up">
+                <CurriculumSignupDialog curriculumId="summer_courses">
                     <span suppressHydrationWarning>{t('home.startWithSummer')}</span>
-                  </Link>
-                </Button>
+                </CurriculumSignupDialog>
               </div>
             </motion.div>
 
@@ -577,14 +563,9 @@ export default function HomePage() {
                     </li>
                   </ul>
                 </div>
-                <Button 
-                  className="w-full bg-[#090919] hover:bg-[#090919]/90 text-white font-semibold py-3 mt-auto"
-                  asChild
-                >
-                  <Link href="/sign-up">
+                <CurriculumSignupDialog curriculumId="center_mhm_academy">
                     <span suppressHydrationWarning>{t('home.startWithCenter')}</span>
-                  </Link>
-                </Button>
+                </CurriculumSignupDialog>
               </div>
             </motion.div>
           </motion.div>
