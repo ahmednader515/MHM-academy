@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, ChevronDown } from "lucide-react";
 
 interface CurriculumSelectorProps {
+  hiddenFields?: Array<'curriculum' | 'curriculumType' | 'level' | 'language' | 'grade'>;
   selectedCurriculum?: 'egyptian' | 'saudi' | 'summer_courses' | 'center_mhm_academy' | null;
   selectedCurriculumType?: 'morning' | 'evening' | null;
   selectedLevel?: 'kg' | 'primary' | 'preparatory' | 'secondary' | 'summer_levels' | null;
@@ -21,6 +22,7 @@ interface CurriculumSelectorProps {
 }
 
 export const CurriculumSelector = ({
+  hiddenFields = [],
   selectedCurriculum,
   selectedCurriculumType,
   selectedLevel,
@@ -149,7 +151,7 @@ export const CurriculumSelector = ({
   return (
     <div className={`space-y-4 ${className}`}>
       {/* Curriculum Selection */}
-      <div>
+      {!hiddenFields.includes('curriculum') && <div>
         <label className="block text-sm font-medium mb-2">المنهج</label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {CURRICULA.map((curriculum) => (
@@ -173,10 +175,10 @@ export const CurriculumSelector = ({
             </Card>
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* Curriculum Type Selection (only for Egyptian curriculum) */}
-      {selectedCurriculum === 'egyptian' && (
+      {selectedCurriculum === 'egyptian' && !hiddenFields.includes('curriculumType') && (
         <div>
           <label className="block text-sm font-medium mb-2">نوع المنهج</label>
           <div className="relative">
@@ -218,7 +220,7 @@ export const CurriculumSelector = ({
       )}
 
       {/* Level Selection */}
-      {selectedCurriculum && (
+      {selectedCurriculum && !hiddenFields.includes('level') && (
         <div>
           <label className="block text-sm font-medium mb-2">المرحلة</label>
           <div className="relative">
@@ -260,7 +262,7 @@ export const CurriculumSelector = ({
       )}
 
       {/* Language Selection - Multiple Selection */}
-      {selectedCurriculum && selectedLevel && availableLanguages.length > 0 && (
+      {selectedCurriculum && selectedLevel && availableLanguages.length > 0 && !hiddenFields.includes('language') && (
         <div>
           <label className="block text-sm font-medium mb-2">عربي/لغات (يمكن اختيار أكثر من قسم)</label>
           <div className="relative">
@@ -320,7 +322,7 @@ export const CurriculumSelector = ({
       )}
 
       {/* Grade Selection - Multiple Selection */}
-      {selectedCurriculum && selectedLevel && availableGrades.length > 0 && (
+      {selectedCurriculum && selectedLevel && availableGrades.length > 0 && !hiddenFields.includes('grade') && (
         <div>
           <label className="block text-sm font-medium mb-2">الصف (يمكن اختيار أكثر من صف)</label>
           <div className="relative">

@@ -24,6 +24,7 @@ export default function SignUpPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [initialSelection, setInitialSelection] = useState<ReturnType<typeof getSignupSelection> | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     phoneNumber: "",
@@ -40,8 +41,17 @@ export default function SignUpPage() {
 
   useEffect(() => {
     const selection = getSignupSelection(new URLSearchParams(window.location.search));
+    setInitialSelection(selection);
     setFormData(prev => ({ ...prev, ...selection }));
   }, []);
+
+  // Hide only valid homepage selections, keeping fields visible on direct visits.
+  // If a dependent value is cleared, show its field so it can be completed again.
+  const hiddenCurriculumFields = initialSelection
+    ? (Object.keys(initialSelection) as Array<keyof typeof initialSelection>).filter(
+        field => initialSelection[field] !== null && initialSelection[field] === formData[field]
+      )
+    : [];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -324,6 +334,7 @@ export default function SignUpPage() {
               </p>
             </div>
         <CurriculumSelector
+          hiddenFields={hiddenCurriculumFields}
           selectedCurriculum={formData.curriculum}
           selectedCurriculumType={formData.curriculumType}
           selectedLevel={formData.level}
