@@ -16,7 +16,9 @@
     "migrate:db": "ts-node --compiler-options \"{\\\"module\\\":\\\"CommonJS\\\"}\" scripts/migrate-old-db-to-new-db.ts",
     "migrate:aiven": "ts-node scripts/migrate-aiven-to-prisma.ts",
     "postinstall": "prisma generate",
-    "test:quiz-system": "node --test scripts/test-quiz-system.cjs"
+    "test:quiz-system": "node --test scripts/test-quiz-system.cjs",
+    "test:community": "node --test scripts/test-community.cjs",
+    "test:community:db": "node scripts/test-community.cjs --database"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.8.0",

@@ -2,8 +2,9 @@
 
 import { useEffect, useState, useCallback, use } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { CheckCircle, Circle } from "lucide-react";
+import { BookOpen, CheckCircle, Circle, MessageSquare } from "lucide-react";
 import axios from "axios";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/contexts/language-context";
 import { useNavigation } from "@/lib/contexts/navigation-context";
@@ -52,6 +53,7 @@ interface CourseSidebarProps {
   course?: {
     id: string;
     title: string;
+    isFree?: boolean;
     chapters: Chapter[];
   };
 }
@@ -153,6 +155,8 @@ export const CourseSidebar = ({ course }: CourseSidebarProps) => {
         <h1 className="font-semibold">{courseTitle || course?.title}</h1>
       </div>
       <div className="flex flex-col w-full">
+        <Link className="flex items-center gap-2 border-b px-4 py-4 text-sm font-semibold hover:bg-muted" href={`/courses/${course?.id || params.courseId}/library`}><BookOpen className="h-4 w-4" />مكتبة المادة</Link>
+        <Link className="flex items-center gap-2 border-b px-4 py-4 text-sm font-semibold hover:bg-muted" href={`/dashboard/communication?courseId=${course?.id || params.courseId}`}><MessageSquare className="h-4 w-4" />التواصل مع المدرس والإدارة</Link>
         {courseContent.map((content) => {
           const isSelected = selectedContentId === content.id;
           const isCompleted = content.type === 'chapter' 
@@ -203,4 +207,4 @@ export const CourseSidebar = ({ course }: CourseSidebarProps) => {
       </div>
     </div>
   );
-}; 
+};

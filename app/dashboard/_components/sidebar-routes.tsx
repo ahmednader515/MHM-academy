@@ -256,12 +256,17 @@ export const SidebarRoutes = ({ closeOnClick = false }: { closeOnClick?: boolean
         },
     ];
 
-    const routes =
+    const roleRoutes =
         role === "ADMIN" ? adminRoutes :
         role === "SUPERVISOR" ? supervisorRoutes :
         role === "TEACHER" ? teacherRoutes :
         role === "PARENT" ? parentRoutes :
         guestRoutes;
+
+    const routes = role === "PARENT" ? roleRoutes : [...roleRoutes,
+        { icon: BookOpen, label: "المكتبة", href: "/dashboard/library" },
+        { icon: MessageSquare, label: "التواصل", href: "/dashboard/communication" },
+    ];
 
     return (
         <div className="flex flex-col w-full pt-0">

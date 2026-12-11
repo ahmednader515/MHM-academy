@@ -1,4 +1,5 @@
 "use client";
+import { CourseLibrary } from "@/components/course-library";
 
 import React from "react";
 import { IconBadge } from "@/components/icon-badge";
@@ -121,6 +122,10 @@ export const CourseEditContent = ({
                         courseId={course.id}
                         isPublished={course.isPublished}
                     />
+                </div>
+                <div className="mt-6 space-y-4">
+                    <Link className="inline-block rounded-md border px-4 py-2 text-sm" href={`/dashboard/communication?courseId=${course.id}`}>تواصل المادة مع الطلاب والإدارة</Link>
+                    <CourseLibrary courseId={course.id} />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16">
                     <div>

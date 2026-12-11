@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { CourseLibrary } from "@/components/course-library";
 
 import { IconBadge } from "@/components/icon-badge";
 import { LayoutDashboard } from "lucide-react";
@@ -110,6 +112,10 @@ export const CourseEditContent = ({
                             isAdmin={isAdmin}
                         />
                     </div>
+                </div>
+                <div className="mt-6 space-y-4">
+                    <Link className="inline-block rounded-md border px-4 py-2 text-sm" href={`/dashboard/communication?courseId=${course.id}`}>تواصل المادة مع الطلاب والمدرس</Link>
+                    <CourseLibrary courseId={course.id} />
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-8 sm:mt-16">
                     <div>
